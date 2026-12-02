@@ -32,6 +32,9 @@ h1 small { font-size: .32em; vertical-align: super; font-style: italic; letter-s
 .bubble { position: absolute; bottom: .65rem; right: .65rem; margin: 0; border: 2px solid; border-radius: 50% 50% 50% 0; background: white; padding: .35em .8em; font: italic bold 1.4rem Georgia, serif; transform: rotate(-6deg); }
 .caption { margin: .6em 0 2rem; font-size: .8rem; }
 h2 { margin: .1em 0 .4em; font-size: clamp(1.9rem, 5vw, 3rem); font-style: italic; }
+.socials { margin-bottom: 2rem; }
+.socials ul { display: flex; flex-wrap: wrap; gap: .75rem; padding: 0; list-style: none; }
+.socials a { display: inline-block; padding: .7rem 1rem; border: 1px solid; box-shadow: 2px 2px var(--ink); font: bold 1rem ui-monospace, monospace; }
 dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-block: 2px solid; }
 dl div { padding: .85rem clamp(.3rem, 2vw, 1.5rem); }
 dl div + div { border-left: 1px solid; }
