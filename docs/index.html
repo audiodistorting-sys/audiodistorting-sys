@@ -4,64 +4,119 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>kris ou isa · personal page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Dela+Gothic+One&family=Special+Elite&display=swap">
   <link rel="stylesheet" href="style.css">
   <script defer src="stats.js"></script>
 </head>
 <body>
   <main>
     <header>
-      <p class="folio"><span>Audio Distorting Press</span><span>No. 001 / personal issue</span></p>
+      <p class="folio"><span>Audio Distorting Press</span><span class="folio-mid" aria-hidden="true">✦ ·✦· ━━ ✶ ━━ ·✦· ✦</span><span>No. 001 / personal issue</span></p>
+
       <div class="cover">
-        <figure class="portrait">
+        <figure class="portrait panel">
           <img src="profile.jpg" width="618" height="618" alt="Kris’s manga avatar: a dark-haired character smiling behind round glasses.">
-          <p class="thought">Caffeine's the best</p>
+          <p class="thought" id="thought" aria-label="Thinking: caffeine">Caffeine...</p>
           <figcaption>FIG. 01 / KRIS</figcaption>
+          <span class="sfx sfx-doki" aria-hidden="true">DOKI DOKI!!</span>
         </figure>
-        <div class="title-block">
+
+        <div class="title-block panel">
+          <div class="speed" aria-hidden="true"></div>
+          <p class="chapter">CHAPTER 01 ✦ VOL. ∞</p>
           <p class="eyebrow">A pocket zine by</p>
-          <h1 aria-label="kris ou isa"><span>k</span><span>r</span><span>i</span><span>s</span> <small>ou</small> <span>i</span><span>s</span><span>a</span></h1>
-          <p class="ornament" aria-hidden="true">໒꒰ ✙ ꒱১　˚ .͜͝ ₊　♡</p>
+          <h1 aria-label="kris ou isa">
+            <span>k</span><span>r</span><span>i</span><span>s</span>
+            <small>ou</small>
+            <span>i</span><span>s</span><span>a</span>
+          </h1>
+          <p class="offline">CAFFEINATED.</p>
+          <p class="vert" aria-hidden="true">カフェイン中毒</p>
         </div>
-        <div class="art"><img src="ink-eye.svg" alt="An ink-drawn manga eye with a star reflected in its iris."><p class="bubble">oh, hi ♡</p></div>
+
+        <div class="art panel">
+          <img src="ink-eye.svg" alt="An ink-drawn manga eye with a star reflected in its iris.">
+          <p class="bubble">oh, hi ♡</p>
+          <span class="sfx sfx-ba" aria-hidden="true">BA-DUM!</span>
+        </div>
       </div>
+
       <p class="caption"><span>Fig. 01 — a little corner of the web</span><strong>she/her　།†　9teen</strong></p>
     </header>
+
+    <p class="stars" aria-hidden="true"><span>╭━━ ·✦· ━━━</span><span> ✶ </span><span>━━━ ·✦· ━━╮</span></p>
+
     <section class="notebook" aria-labelledby="notebook-title">
       <p class="eyebrow">01 / inside the issue</p>
-      <h2 id="notebook-title">Meet the author.</h2>
+      <h2 id="notebook-title" class="reveal">Meet the author.</h2>
+
       <div class="panels">
-        <article>
+        <article class="panel reveal speedlines">
+          <p class="narr">— MEANWHILE, AT 3AM...</p>
           <p class="stamp">01 / 03</p>
           <h3>About me.</h3>
-          <p>hi, i’m kris! isa works too. she/her, 9teen. welcome to my little corner of the web ♡</p>
+          <p class="say">hi, i’m kris! isa works too. she/her, 9teen. welcome to my little corner of the web ♡</p>
+          <p class="say say-small say-right" aria-hidden="true">...excuse me?</p>
         </article>
-        <article>
+
+        <article class="panel reveal tone">
           <p class="stamp">02 / 03</p>
           <h3>In the margins.</h3>
-          <p>medical student, programmer, and caffeine enjoyer. this little zine is one of the things i’ve coded ♡</p>
+          <p class="say">medical student, programmer, and caffeine enjoyer. this little zine is one of the things i’ve coded ♡</p>
         </article>
-        <article>
+
+        <article class="panel reveal dark">
           <p class="stamp">03 / 03</p>
           <h3>Already taken ♡</h3>
-          <p>a little note so there’s no guessing: i’m in a relationship ♡</p>
+          <p class="say">a little note so there’s no guessing: i’m in a relationship ♡</p>
         </article>
       </div>
+
+      <div class="strip">
+        <div class="panel reveal meters">
+          <p class="narr">CURRENT STATUS</p>
+          <div class="meter"><span>CAFFEINE</span><div class="bar"><i style="--v: 96%"></i></div></div>
+          <div class="meter"><span>SLEEP</span><div class="bar"><i style="--v: 8%"></i></div></div>
+          <div class="meter"><span>STUDYING</span><div class="bar"><i style="--v: 73%"></i></div></div>
+          <div class="meter"><span>CODING</span><div class="bar"><i style="--v: 61%"></i></div></div>
+        </div>
+
+        <div class="panel reveal tone shout-panel">
+          <p class="shout">I'VE HAD ENOUGH<br>WITH ANATOMY<br>ALREADY!!</p>
+          <button class="face" type="button" aria-label="Poke Kris" aria-pressed="false">
+            <span class="face-a" aria-hidden="true">(・_・;)</span>
+            <span class="face-b" aria-hidden="true">(╥﹏╥)</span>
+            <span class="sweat" aria-hidden="true">💧</span>
+          </button>
+          <p class="hint" aria-hidden="true">poke me</p>
+        </div>
+      </div>
     </section>
+
+    <p class="stars" aria-hidden="true"><span>┌── •°  ∘ </span><span> ☾ </span><span> ∘  °• ──┐</span></p>
+
     <nav class="socials" aria-labelledby="socials-title">
       <p class="eyebrow">02 / link index</p>
-      <h2 id="socials-title">Find me elsewhere.</h2>
+      <h2 id="socials-title" class="reveal">Find me elsewhere.</h2>
       <ul>
-        <li><a href="https://github.com/audiodistorting-sys">GitHub <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.tiktok.com/@kusurium">TikTok <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.roblox.com/users/9222110516/profile">Roblox <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.instagram.com/kusurium/">Instagram <span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn" href="https://github.com/audiodistorting-sys">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn" href="https://www.tiktok.com/@kusurium">TikTok <span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn" href="https://www.roblox.com/users/9222110516/profile">Roblox <span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn" href="https://www.instagram.com/kusurium/">Instagram <span aria-hidden="true">↗</span></a></li>
       </ul>
-      <p>Add me on Discord: <code>dsbmpassiongooner</code></p>
+      <p class="discord">Add me on Discord:
+        <button class="copy" type="button" data-copy="dsbmpassiongooner"><code>dsbmpassiongooner</code><span class="copy-tag">click to copy</span></button>
+      </p>
     </nav>
+
+    <p class="stars" aria-hidden="true"><span>╔══ *.·:·.☽ ✧ </span><span> ✦ </span><span> ✧ ☾.·:·.* ══╗</span></p>
+
     <section aria-labelledby="stats-title">
       <p class="eyebrow">03 / field notes</p>
-      <h2 id="stats-title">GitHub in numbers.</h2>
-      <dl>
+      <h2 id="stats-title" class="reveal">GitHub in numbers.</h2>
+      <dl class="reveal">
         <div><dt>Public repos</dt><dd id="public_repos">—</dd></div>
         <div><dt>Followers</dt><dd id="followers">—</dd></div>
         <div><dt>Following</dt><dd id="following">—</dd></div>
@@ -69,7 +124,20 @@
       <p id="status" role="status"></p>
       <noscript>Enable JavaScript to see current counts, or visit my profile below.</noscript>
     </section>
-    <footer><span>@audiodistorting-sys</span><a href="https://github.com/audiodistorting-sys?tab=repositories">Flip to repositories →</a></footer>
+
+    <details class="last-page">
+      <summary><span>▼ TURN TO THE LAST PAGE ▼</span></summary>
+      <div class="last-body">
+        <p class="last-big">THANKS FOR<br>READING!!</p>
+        <p class="say say-small">...now go home.<br>i need coffee.</p>
+      </div>
+    </details>
+
+    <footer>
+      <span>@audiodistorting-sys</span>
+      <span class="to-be" aria-hidden="true">TO BE CONTINUED →</span>
+      <a href="https://github.com/audiodistorting-sys?tab=repositories">Flip to repositories →</a>
+    </footer>
   </main>
 </body>
 </html>
