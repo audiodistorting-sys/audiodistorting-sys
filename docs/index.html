@@ -10,7 +10,8 @@
   <link rel="preload" href="profile.jpg" as="image">
   <link rel="preload" href="mei-lensed-horizon.webp" as="image" fetchpriority="low">
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="districts.css?v=11">
+  <link rel="stylesheet" href="districts.css?v=12">
+  <script type="module" src="mei-orbit.js?v=1"></script>
   <script defer src="stats.js?v=10"></script>
 </head>
 <body>
@@ -364,7 +365,19 @@
             <p>For Mei, my friend from Discord. Of all the places in the universe, I’m glad we found each other here.</p>
           </div>
           <figure class="mei-horizon">
-            <img src="mei-lensed-horizon.webp" width="1600" height="900" alt="A pale disk bends above and below the black hole’s round shadow, with a thin streak of light across the middle." loading="lazy">
+            <div class="mei-viewport">
+              <img src="mei-lensed-horizon.webp" width="1600" height="900" alt="A pale disk bends above and below the black hole’s round shadow, with a thin streak of light across the middle." loading="lazy">
+              <canvas hidden tabindex="0" aria-label="Interactive black hole camera" aria-describedby="mei-orbit-help"></canvas>
+            </div>
+            <div class="mei-orbit-controls" hidden>
+              <p id="mei-orbit-help">Drag or use arrow keys to orbit. Scroll or use + / − to zoom.</p>
+              <div role="group" aria-label="Black hole camera controls">
+                <button type="button" data-orbit-zoom="1" aria-label="Zoom in">+</button>
+                <button type="button" data-orbit-zoom="-1" aria-label="Zoom out">−</button>
+                <button type="button" data-orbit-reset>Reset view</button>
+                <button type="button" data-orbit-spin aria-pressed="true">Disk spin</button>
+              </div>
+            </div>
             <figcaption><span>FIG. 01</span><span>THE EVENT HORIZON</span></figcaption>
           </figure>
         </div>
