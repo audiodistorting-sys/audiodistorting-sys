@@ -5,7 +5,8 @@ const navLinks = [...document.querySelectorAll('[data-nav]')];
 const backButton = document.querySelector('[data-back]');
 const wipe = document.querySelector('.wipe');
 const wipeTitle = wipe.querySelector('.wipe-band b');
-const pageOrder = ['city', 'agent', 'archive', 'signal', 'credits'];
+const directoryLinks = [...document.querySelectorAll('.route-card[data-nav]')];
+const pageOrder = ['city', ...directoryLinks.map((link) => link.dataset.nav)];
 const modeOrder = ['stats', 'skills', 'equipment'];
 const labels = {
   city: 'CITY DIRECTORY',
@@ -13,12 +14,28 @@ const labels = {
   archive: 'ARCHIVE ACCESS',
   signal: 'SIGNAL SEARCH',
   credits: 'END OF TAPE',
+  commissions: 'COMMISSION BOARD',
+  discs: 'DRIVE DISC DECK',
+  cafe: 'CAFÉ COUNTER',
+  gadgets: 'GADGET BAY',
+  stickers: 'STICKER VAULT',
+  system: 'SYSTEM MENU',
 };
 
 let renderedRoute;
 let requestedRoute;
 let wipeTimer;
 let revealTimer;
+let calm = false;
+try {
+  calm = localStorage.getItem('ads-reduce-motion') === 'true';
+} catch {
+  // Motion can still be changed for this visit when storage is disabled.
+}
+
+function reduceMotion() {
+  return motion.matches || calm;
+}
 
 function readRoute() {
   const key = location.hash.slice(1);
@@ -83,7 +100,7 @@ function showRoute(route) {
   clearWipe();
 
   const page = currentPage(route);
-  if (page === currentPage(renderedRoute) || motion.matches) {
+  if (page === currentPage(renderedRoute) || reduceMotion()) {
     render(route);
     return;
   }
@@ -118,12 +135,77 @@ function goBack() {
 }
 
 function selectDetail(button) {
-  const mode = button.closest('.mode');
-  for (const option of mode.querySelectorAll('[data-detail]')) {
+  const group = button.closest('[data-detail-group]');
+  for (const option of group.querySelectorAll('[data-detail]')) {
     const selected = option === button;
     option.setAttribute('aria-pressed', String(selected));
     document.getElementById(option.dataset.detail).hidden = !selected;
   }
+  if (button.dataset.disc) button.closest('.district').dataset.discTheme = button.dataset.disc;
+  if (button.dataset.sticker) {
+    const preview = document.getElementById('sticker-preview');
+    if (preview.getAttribute('src') !== button.dataset.sticker) {
+      preview.src = button.dataset.sticker;
+      preview.classList.remove('swapped');
+      void preview.offsetWidth;
+      preview.classList.add('swapped');
+    }
+  }
+}
+
+function spinDisc(button) {
+  const playing = button.closest('.district').classList.toggle('is-playing');
+  button.setAttribute('aria-pressed', String(playing));
+  button.textContent = playing ? 'Pause record' : 'Spin record';
+}
+
+function brewCoffee(button) {
+  const district = button.closest('.district');
+  const drink = district.querySelector('[data-drink][aria-pressed="true"]').dataset.drink;
+  const status = district.querySelector('[data-brew-status]');
+  district.classList.remove('is-brewing');
+  void district.offsetWidth;
+  district.classList.add('is-brewing');
+  status.textContent = `${drink} ready. Enjoy!`;
+}
+
+function equipGadget(button) {
+  const district = button.closest('.district');
+  const item = district.querySelector('[data-item][aria-pressed="true"]').dataset.item;
+  district.querySelector('[data-equip-status]').textContent = `Equipped: ${item}.`;
+}
+
+function syncMotion() {
+  document.documentElement.classList.toggle('calm', calm);
+  document.querySelector('[data-motion]').setAttribute('aria-pressed', String(calm));
+  document.querySelector('[data-replay]').disabled = reduceMotion();
+  document.querySelector('[data-motion-status]').textContent = motion.matches
+    ? 'Your device is set to reduce motion.'
+    : calm ? 'Reduced motion is on.' : 'Full motion is on.';
+  if (reduceMotion() && !wipe.hidden) {
+    clearWipe();
+    if (renderedRoute !== requestedRoute) render(requestedRoute, { animate: false });
+  }
+}
+
+function toggleMotion() {
+  calm = !calm;
+  try {
+    localStorage.setItem('ads-reduce-motion', String(calm));
+  } catch {
+    // Keep the in-memory setting when storage is disabled.
+  }
+  syncMotion();
+}
+
+function replayBoot(title) {
+  if (reduceMotion()) return;
+  clearWipe();
+  wipeTitle.textContent = title;
+  wipe.hidden = false;
+  void wipe.offsetWidth;
+  wipe.classList.add('cover');
+  wipeTimer = setTimeout(uncover, 400);
 }
 
 let copyTimer;
@@ -172,6 +254,11 @@ document.addEventListener('click', (event) => {
   if (button.dataset.detail) selectDetail(button);
   if (button.hasAttribute('data-poke')) toggleReaction(button);
   if (button.dataset.copy) copyDiscord(button);
+  if (button.hasAttribute('data-spin')) spinDisc(button);
+  if (button.hasAttribute('data-brew')) brewCoffee(button);
+  if (button.hasAttribute('data-equip')) equipGadget(button);
+  if (button.hasAttribute('data-motion')) toggleMotion();
+  if (button.hasAttribute('data-replay') && renderedRoute === requestedRoute) replayBoot('SYSTEM BOOT');
 });
 
 window.addEventListener('popstate', () => showRoute(readRoute()));
@@ -181,13 +268,13 @@ window.addEventListener('keydown', (event) => {
 });
 
 function countUp(element, target) {
-  if (motion.matches || target === 0) {
+  if (reduceMotion() || target === 0) {
     element.textContent = target.toLocaleString();
     return;
   }
   const start = performance.now();
   const step = (now) => {
-    const progress = Math.min((now - start) / 650, 1);
+    const progress = reduceMotion() ? 1 : Math.min((now - start) / 650, 1);
     const value = Math.round(target * (1 - (1 - progress) ** 3));
     element.textContent = value.toLocaleString();
     if (progress < 1) requestAnimationFrame(step);
@@ -219,12 +306,9 @@ for (const button of document.querySelectorAll('[data-detail][aria-pressed="true
   selectDetail(button);
 }
 document.documentElement.classList.add('js');
+syncMotion();
+motion.addEventListener('change', syncMotion);
 requestedRoute = readRoute();
 render(requestedRoute, { focus: false, animate: false });
 
-if (!motion.matches && !history.state?.terminalNavigation) {
-  wipeTitle.textContent = labels[currentPage(requestedRoute)];
-  wipe.hidden = false;
-  wipe.classList.add('cover');
-  wipeTimer = setTimeout(uncover, 400);
-}
+if (!history.state?.terminalNavigation) replayBoot(labels[currentPage(requestedRoute)]);

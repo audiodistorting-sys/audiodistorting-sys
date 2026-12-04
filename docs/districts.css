@@ -1,0 +1,180 @@
+/* Card artwork sits behind a continuous, full-height diagonal divider. */
+.route-card { --card-accent: var(--acid); }
+.card-image { position: relative; background: var(--card-accent); color: var(--card-accent); }
+.card-image::before, .card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, calc(100% - 2px) 0, calc(84% - 2px) 100%, 0 100%);
+}
+.card-image::before { content: ''; background: var(--pattern), linear-gradient(135deg, #373a25, #12150f); }
+.card-image img { object-fit: cover; }
+.card-archive img { object-position: 44% center; filter: invert(1) contrast(1.2); opacity: 1; }
+.card-image svg { position: relative; transition: scale .3s var(--ease), rotate .3s var(--ease); }
+.card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, #fff5 50%, transparent 75%);
+  translate: -130% 0;
+}
+.route-card:is(:hover, :focus-visible) .card-image::after { animation: scanner-pass .56s var(--ease) both; }
+.route-card:is(:hover, :focus-visible) .card-image svg { scale: 1.18; rotate: -12deg; }
+.route-card > svg { transition: translate .17s var(--ease); }
+.route-card:is(:hover, :focus-visible) > svg { translate: 3px 0; }
+.route-card:active { transform: translateY(1px) scale(.98); }
+.district-directory { margin-top: 17px; }
+.district-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card-commissions { --card-accent: #e5d238; }
+.card-discs { --card-accent: #bc90ff; }
+.card-cafe { --card-accent: #ffa063; }
+.card-gadgets { --card-accent: #6ddce8; }
+.card-stickers { --card-accent: #ef97c9; }
+.card-system { --card-accent: #b8d5d2; }
+.card-credits { --card-accent: var(--yellow); }
+
+/* Skills console: paired training pods above the color-coded discs. */
+.skill-mode { background: var(--pattern), radial-gradient(at 55% 0, #30332a, #161814 68%); }
+.deck-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; color: var(--muted); font: 9px/1 var(--mono); letter-spacing: .13em; }
+.deck-label span:first-child { color: var(--acid); }
+.skill-board, .skill-discs, .selector { display: none; }
+.js .skill-board, .js .skill-discs, .js .selector { display: grid; }
+.skill-board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1.1vw, 15px); padding: 3px 9px 6px; }
+.skill-pod {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  padding: 6px 3px;
+  border: 1px solid #505048;
+  border-radius: 99px;
+  background: var(--pattern), linear-gradient(115deg, #292a26, #0c0d0c 62%);
+  box-shadow: 2px 3px #070807, inset 0 0 0 2px #121312;
+  transform: skew(-11deg);
+}
+.skill-pod button, .skill-discs button {
+  --node-color: #c8e432;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: radial-gradient(ellipse, #393a33, #161713 57%, #2a2d26 61%, #11120f 74%);
+  border: 1px solid #55574b;
+  color: #bcbdaf;
+  transition: border-color .2s, color .2s, box-shadow .2s, scale .2s var(--ease);
+}
+.skill-pod button { width: clamp(36px, 3.7vw, 55px); height: clamp(36px, 3.7vw, 55px); border-radius: 50%; font: italic 900 clamp(22px, 2.55vw, 39px)/.95 var(--racing); text-shadow: 2px 2px #060706; }
+.skill-pod svg { font-size: .72em; }
+.skill-pod button:hover, .skill-discs button:hover { color: var(--node-color); scale: 1.06; }
+.skill-pod button[aria-pressed='true'], .skill-discs button[aria-pressed='true'] {
+  color: var(--node-color);
+  border-color: var(--node-color);
+  box-shadow: inset 0 0 9px color-mix(in srgb, var(--node-color) 50%, transparent), 0 0 9px color-mix(in srgb, var(--node-color) 50%, transparent);
+}
+.skill-pod button[aria-pressed='true'] { text-shadow: 0 0 9px var(--node-color); }
+.skill-discs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(4px, .9vw, 10px); padding: 7px 7px 10px; }
+.skill-discs button { min-width: 0; min-height: clamp(53px, 6vw, 76px); gap: 3px; align-content: center; border-radius: 18px 16px 9px 9px; background: linear-gradient(120deg, #30322a, #0c0d0b); transform: skew(-9deg); box-shadow: 2px 3px #070807; }
+.skill-discs button:nth-child(1) { --node-color: #e5ede0; }
+.skill-discs button:nth-child(2) { --node-color: #a6cbd8; }
+.skill-discs button:nth-child(3) { --node-color: #ead600; }
+.skill-discs button:nth-child(4) { --node-color: #cd86ff; }
+.skill-discs button:nth-child(5) { --node-color: #ffa24c; }
+.skill-discs svg { width: clamp(25px, 3vw, 40px); height: auto; aspect-ratio: 1; padding: 4px; color: var(--node-color); border: 1px solid currentColor; border-radius: 50%; }
+.skill-discs small { font: italic 900 clamp(10px, 1.1vw, 15px)/1 var(--racing); white-space: nowrap; }
+.js .detail-box > div + div:not([hidden]) { margin-top: 0; }
+.skill-mode .detail-box { min-height: 69px; border-left: 2px solid var(--acid); }
+.inline-link { display: inline-block; color: var(--acid); margin-top: 5px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.inline-link:hover { color: var(--yellow); }
+
+/* Districts share a control surface, with individual artwork and accent lights. */
+.district { --district-color: var(--acid); }
+.district-commissions { --district-color: #e5d238; }
+.district-discs { --district-color: #bde837; }
+.district-discs[data-disc-theme='night'] { --district-color: #bc90ff; }
+.district-discs[data-disc-theme='rush'], .district-cafe { --district-color: #ffa063; }
+.district-gadgets { --district-color: #6ddce8; }
+.district-stickers { --district-color: #ef97c9; }
+.district-system { --district-color: #b8d5d2; }
+.district-art { background: var(--pattern), radial-gradient(at 55% 50%, color-mix(in srgb, var(--district-color) 23%, #151810), #151810 73%); border-color: color-mix(in srgb, var(--district-color) 32%, #151810); }
+.district-art::before { background: repeating-linear-gradient(90deg, transparent 0 19%, #0009 19% 20%, transparent 20% 27%, color-mix(in srgb, var(--district-color) 44%, transparent) 27% 43%, #0008 43% 45%); }
+.district-art::after { content: ''; position: absolute; pointer-events: none; inset: 0; background: linear-gradient(107deg, transparent 43%, #e8ffd421 49%, transparent 57%); translate: -130% 0; }
+.js .district.entering .district-art::after { animation: scanner-pass .72s .10s var(--ease) both; }
+.district-emblem, .vinyl {
+  position: relative;
+  width: min(44%, 210px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--district-color);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 8px 0 #050604, 0 0 22px color-mix(in srgb, currentColor 23%, transparent);
+  background: radial-gradient(ellipse, #252720, #0d0f0c 70%);
+}
+.district-emblem::before { content: ''; position: absolute; inset: 8%; border: 1px dashed currentColor; border-radius: 50%; opacity: .58; }
+.district-emblem svg { width: 45%; height: 45%; }
+.vinyl { background: repeating-radial-gradient(circle, #11120f 0 3px, #2b2c26 4px 5px); }
+.vinyl::after { content: ''; position: absolute; inset: 6%; border-radius: inherit; pointer-events: none; background: conic-gradient(transparent 7%, #fff4 17%, transparent 26%, transparent 58%, #fff2 68%, transparent 79%); }
+.vinyl-label { width: 38%; aspect-ratio: 1; border-radius: 50%; background: currentColor; display: grid; place-items: center; transform: rotate(-24deg); }
+.vinyl-label svg { color: #161911; width: 62%; height: 62%; }
+.district-discs.is-playing .vinyl { animation: scan 3.2s linear infinite; box-shadow: 0 8px 0 #050604, 0 0 30px currentColor; }
+.module-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 9px; }
+.equalizer { display: none; align-items: end; gap: 3px; height: 25px; padding-bottom: 2px; color: var(--district-color); }
+.js .equalizer { display: flex; }
+.equalizer i { display: block; width: 4px; height: 100%; background: currentColor; transform: scaleY(.17); transform-origin: bottom; }
+.is-playing .equalizer i { transform: scaleY(.6); animation: equalize .55s alternate infinite var(--ease); }
+.equalizer i:nth-child(2n) { animation-delay: -.18s; }
+.equalizer i:nth-child(3n) { animation-delay: -.41s; }
+@keyframes equalize { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+.cafe-emblem i { position: absolute; top: 24%; left: 45%; width: 2px; height: 19%; border-radius: 50%; background: currentColor; opacity: 0; pointer-events: none; }
+.cafe-emblem i:nth-child(2) { left: 50%; }
+.cafe-emblem i:nth-child(3) { left: 56%; }
+.is-brewing .cafe-emblem i { animation: steam 1.1s var(--ease) both; }
+.is-brewing .cafe-emblem i:nth-child(2) { animation-delay: .10s; }
+.is-brewing .cafe-emblem i:nth-child(3) { animation-delay: .19s; }
+@keyframes steam { 20% { opacity: .65; } 100% { translate: 5px -27px; scale: 2 1.35; opacity: 0; } }
+.sticker-art > img { max-height: 65%; width: 45%; background: #f5f2e9; object-fit: cover; border: 3px solid var(--district-color); box-shadow: 5px 6px #10110e; }
+.sticker-art > img.swapped { animation: sticker-swap .32s var(--ease) both; }
+@keyframes sticker-swap { from { opacity: .2; scale: .84; rotate: -10deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+.selector { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 12px 0 9px; }
+.selector button { position: relative; min-width: 0; min-height: 58px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 5px; background: var(--pattern), #141511; border: 1px solid #515348; border-radius: 7px; box-shadow: 0 2px 0 #080908; transition: border-color .2s, background-color .2s, translate .2s var(--ease); }
+.selector button:hover { translate: 0 -2px; }
+.selector button:is(:hover, [aria-pressed='true']) { border-color: var(--district-color); background-color: color-mix(in srgb, var(--district-color) 15%, #141511); }
+.selector button[aria-pressed='true'] svg { animation: node-in .28s var(--ease) both; }
+.selector svg { font-size: 20px; color: var(--district-color); }
+.selector strong { font: italic 900 17px/1 var(--racing); overflow-wrap: anywhere; }
+.selector small { position: absolute; top: 5px; right: 5px; color: var(--muted); font: 9px/1 var(--mono); }
+.sticker-selector img { width: 32px; height: 29px; object-fit: cover; border-radius: 3px; }
+.district-detail { min-height: 62px; border-left: 2px solid var(--district-color); }
+.district .micro-label { color: var(--district-color); }
+.module-status { font: 11px/1.4 var(--mono); }
+.settings-controls { flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.enhance { display: none; }
+.js .enhance { display: flex; }
+.tiny-button:disabled { cursor: default; opacity: .65; }
+
+/* Short sweeps and staggered reveals keep motion tied to interactions. */
+.agent-art::before { content: ''; z-index: 1; pointer-events: none; position: absolute; inset: 7px; background: linear-gradient(105deg, transparent 35%, #e1ff7452 49%, transparent 62%); translate: -130% 0; }
+.agent-art:hover::before, .js .entering .agent-art::before { animation: scanner-pass .7s var(--ease) both; }
+.js .mode.changed .skill-pod, .js .mode.changed .skill-discs button { animation: node-in .32s var(--ease) both; }
+.js .mode.changed :is(.skill-pod, .skill-discs button):nth-child(2) { animation-delay: .03s; }
+.js .mode.changed :is(.skill-pod, .skill-discs button):nth-child(3) { animation-delay: .06s; }
+.js .mode.changed :is(.skill-pod, .skill-discs button):nth-child(4) { animation-delay: .09s; }
+.js .mode.changed .skill-discs button:nth-child(5) { animation-delay: .12s; }
+@keyframes node-in { from { opacity: 0; translate: 0 7px; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes scanner-pass { from { translate: -130% 0; } to { translate: 130% 0; } }
+.wipe-caption i { display: block; width: min(42vw, 240px); height: 3px; margin-top: 7px; background: #0d2200; transform: scaleX(.2); transform-origin: left; }
+.wipe.cover .wipe-caption i { animation: load-bar .21s .05s var(--ease) both; }
+.wipe.clear .wipe-caption i { transform: scaleX(1); }
+@keyframes load-bar { to { transform: scaleX(1); } }
+
+@media (max-width: 730px) {
+  .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-pod button { width: clamp(38px, 9vw, 52px); height: clamp(38px, 9vw, 52px); }
+}
+@media (max-width: 390px) {
+  .district-grid .card-text strong { font-size: 16px; }
+  .card-text small { font-size: 8px; }
+}
+html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; }
+html.calm .wipe { display: none !important; }

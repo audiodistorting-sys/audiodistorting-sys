@@ -8,8 +8,9 @@
   <title>Kris ou Isa — Audio Distorting System</title>
   <link rel="icon" href="terminal.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="profile.jpg" as="image">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="stats.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="districts.css?v=6">
+  <script defer src="stats.js?v=6"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,6 +29,11 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 16A9 9 0 0 1 9 4a9 9 0 1 0 11 12z"/></symbol>
     <symbol id="i-tape" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m6 19 2-4h8l2 4"/><circle cx="8" cy="10" r="2"/><circle cx="16" cy="10" r="2"/><path d="M8 8h8m-8 4h8"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4H4v12h1"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M5 12a7 7 0 0 1 7-7m0 14a7 7 0 0 0 7-7"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7 12 3l9 4v10l-9 4-9-4zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 21V4c5-4 9 4 16 0v10c-7 4-11-4-16 0"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 3.5 3.1 1.7 3.3-1.1 2 3.5-2.6 2.4v3l1.8 2.1-2 3.5-3.5-1-2.1 1.1-.7 2.3h-4l-.7-2.3-2.5-1.4-3.5 1-2-3.5 2.5-2.4v-2.5L1 9.6l2-3.5 3.3 1.1 3.1-1.7z" transform="translate(1 1) scale(.92)"/></symbol>
   </svg>
 
   <div class="world" aria-hidden="true"><span>AUDIO<br>DISTORTING</span><span>システム // 001</span></div>
@@ -54,7 +60,7 @@
           <div class="art-grid" aria-hidden="true"></div>
           <div class="art-stencil" aria-hidden="true">AGENT<br>SELECT</div>
           <figure class="agent-art">
-            <img src="profile.jpg" width="618" height="618" alt="Kris’s manga avatar smiling behind round glasses.">
+            <div class="portrait-window"><img src="profile.jpg" width="618" height="618" alt="Kris’s manga avatar smiling behind round glasses."></div>
             <figcaption><span>01 / 01</span> AGENT VISUAL RECORD <span>✛</span></figcaption>
           </figure>
           <div class="art-pin" aria-hidden="true">✛</div>
@@ -82,29 +88,46 @@
               <p class="bio">Hi, I’m Kris! Isa works too. Medical student, programmer, and caffeine enjoyer. Welcome to my little corner of the web. <span>♡</span></p>
             </section>
 
-            <section class="mode" id="skills" data-mode="skills" aria-label="Skills">
-              <div class="skill-options" aria-label="Select a skill">
-                <button type="button" data-detail="skill-code" aria-label="Programming" aria-pressed="true"><svg><use href="#i-code"/></svg><small>01</small></button>
-                <button type="button" data-detail="skill-study" aria-label="Medicine" aria-pressed="false"><svg><use href="#i-pulse"/></svg><small>02</small></button>
-                <button type="button" data-detail="skill-caffeine" aria-label="Caffeine" aria-pressed="false"><svg><use href="#i-cup"/></svg><small>03</small></button>
-                <button type="button" data-detail="skill-anatomy" aria-label="Anatomy" aria-pressed="false"><svg><use href="#i-bolt"/></svg><small>04</small></button>
+            <section class="mode skill-mode" id="skills" data-mode="skills" data-detail-group aria-label="Skills">
+              <p class="deck-label"><span>CORE TRAINING</span><span>08 NODES</span></p>
+              <div class="skill-board" role="group" aria-label="Core training nodes">
+                <div class="skill-pod"><button type="button" data-detail="skill-code" aria-label="Programming" aria-pressed="true">A</button><button type="button" data-detail="skill-study" aria-label="Medicine" aria-pressed="false">B</button></div>
+                <div class="skill-pod"><button type="button" data-detail="skill-caffeine" aria-label="Caffeine" aria-pressed="false">C</button><button type="button" data-detail="skill-anatomy" aria-label="Anatomy" aria-pressed="false">D</button></div>
+                <div class="skill-pod"><button type="button" data-detail="skill-art" aria-label="Manga" aria-pressed="false">E</button><button type="button" data-detail="skill-night" aria-label="Night shift skill" aria-pressed="false">F</button></div>
+                <div class="skill-pod"><button type="button" data-detail="skill-signal" aria-label="Signal scan" aria-pressed="false"><svg aria-hidden="true"><use href="#i-signal"/></svg></button><button type="button" data-detail="skill-drive" aria-label="Drive tuning" aria-pressed="false"><svg aria-hidden="true"><use href="#i-disc"/></svg></button></div>
+              </div>
+              <div class="skill-discs" role="group" aria-label="Skill discs">
+                <button type="button" data-detail="disc-focus" aria-label="Focus disc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-disc"/></svg><small>01 / 05</small></button>
+                <button type="button" data-detail="disc-rush" aria-label="Rush disc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bolt"/></svg><small>02 / 05</small></button>
+                <button type="button" data-detail="disc-build" aria-label="Build disc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-code"/></svg><small>03 / 05</small></button>
+                <button type="button" data-detail="disc-charm" aria-label="Charm disc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-star"/></svg><small>04 / 05</small></button>
+                <button type="button" data-detail="disc-refill" aria-label="Refill disc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cup"/></svg><small>05 / 05</small></button>
               </div>
               <div class="detail-box" aria-live="polite">
                 <div id="skill-code"><h2>Programming</h2><p>I code things, including this little corner of the web.</p></div>
                 <div id="skill-study"><h2>Medicine</h2><p>Medical student. Currently fighting the anatomy syllabus.</p></div>
                 <div id="skill-caffeine"><h2>Caffeine boost</h2><p>Caffeine… caffeine… oh, hi ♡</p></div>
                 <div id="skill-anatomy"><h2>Anatomy overload</h2><p>I’ve had enough with anatomy already!!</p><button class="tiny-button" type="button" data-poke aria-pressed="false">(・_・;) <span>POKE ME</span></button></div>
+                <div id="skill-art"><h2>Manga palette</h2><p>Black ink, speed lines, and a pocket full of reaction images.</p><a class="inline-link" href="#stickers">Open Sticker Vault ↗</a></div>
+                <div id="skill-night"><h2>Night shift</h2><p>For when one quick edit turns into an all-nighter.</p></div>
+                <div id="skill-signal"><h2>Signal scan</h2><p>Pick up transmissions from my other corners of the web.</p><a class="inline-link" href="#signal">Open Signal Links ↗</a></div>
+                <div id="skill-drive"><h2>Drive tuning</h2><p>Swap between three animated records in the listening room.</p><a class="inline-link" href="#discs">Open Drive Discs ↗</a></div>
+                <div id="disc-focus"><h2>Focus disc</h2><p>One chapter, one checklist, one thing at a time.</p></div>
+                <div id="disc-rush"><h2>Rush disc</h2><p>For when the deadline has a second phase.</p></div>
+                <div id="disc-build"><h2>Build disc</h2><p>Browse the code behind the terminal.</p><a class="inline-link" href="#archive">Open Field Notes ↗</a></div>
+                <div id="disc-charm"><h2>Charm disc</h2><p>Equips one tiny heart for moral support. ♡</p></div>
+                <div id="disc-refill"><h2>Refill disc</h2><p>Cup empty? You know where to go.</p><a class="inline-link" href="#cafe">Open the Café ↗</a></div>
               </div>
             </section>
 
-            <section class="mode" id="equipment" data-mode="equipment" aria-label="Equipment">
+            <section class="mode" id="equipment" data-mode="equipment" data-detail-group aria-label="Equipment">
               <div class="gear-options" aria-label="Select equipment">
                 <button type="button" data-detail="gear-night" aria-label="Night shift" aria-pressed="false"><svg><use href="#i-moon"/></svg></button>
                 <button type="button" data-detail="gear-cup" aria-label="Emergency coffee" aria-pressed="true"><svg><use href="#i-cup"/></svg></button>
                 <button type="button" data-detail="gear-heart" aria-label="Heart charm" aria-pressed="false"><svg><use href="#i-heart"/></svg></button>
               </div>
               <div class="detail-box" aria-live="polite">
-                <div id="gear-night"><h2>Night shift</h2><p>Meanwhile, at 3 a.m.…</p></div>
+                <div id="gear-night"><h2>Night shift</h2><p>Meanwhile, at 3 a.m.…</p><a class="inline-link" href="#gadgets">Open Gadget Bay ↗</a></div>
                 <div id="gear-cup"><h2>Emergency coffee</h2><p>Standard issue. Never leave home without it.</p></div>
                 <div id="gear-heart"><h2>Heart charm</h2><p>Already taken ♡ I’m in a relationship.</p></div>
               </div>
@@ -123,11 +146,22 @@
     <section class="screen module-screen" id="city" data-screen="city" aria-labelledby="city-title">
       <div class="module-art city-art" aria-hidden="true"><span>ADS / 001</span><img src="terminal.svg" alt=""><strong>CITY</strong></div>
       <div class="module-info">
-        <div class="view-heading"><span><i></i> PERSONAL TERMINAL</span><span>00 / 04</span></div>
+        <div class="view-heading"><span><i></i> PERSONAL TERMINAL</span><span>10 DESTINATIONS</span></div>
         <div class="console module-console">
           <div class="console-strip"><span><b>///</b> CITY DIRECTORY</span><span>ONLINE</span></div>
           <div class="module-body"><p class="micro-label">AUDIO DISTORTING SYSTEM</p><h1 id="city-title" tabindex="-1">City</h1><p>Select a destination to browse my little corner of the web.</p>
-            <div class="terminal-links"><a href="#agent"><svg aria-hidden="true"><use href="#i-agent"/></svg>Agent Profile<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#archive"><svg aria-hidden="true"><use href="#i-archive"/></svg>Field Notes<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#signal"><svg aria-hidden="true"><use href="#i-signal"/></svg>Signal Links<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#credits"><svg aria-hidden="true"><use href="#i-tape"/></svg>End of Tape<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+            <div class="terminal-links">
+              <a href="#agent"><b>01</b>Agent Profile<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#archive"><b>02</b>Field Notes<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#signal"><b>03</b>Signal Links<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#credits"><b>04</b>End of Tape<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#commissions"><b>05</b>Commissions<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#discs"><b>06</b>Drive Discs<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#cafe"><b>07</b>Café<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#gadgets"><b>08</b>Gadget Bay<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#stickers"><b>09</b>Sticker Vault<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+              <a href="#system"><b>10</b>System<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+            </div>
           </div>
         </div>
       </div>
@@ -136,7 +170,7 @@
     <section class="screen module-screen" id="archive" data-screen="archive" aria-labelledby="archive-title">
       <div class="module-art archive-art" aria-hidden="true"><span>GITHUB / FIELD RECORDS</span><img src="ink-eye.svg" alt=""><strong>LOGS</strong></div>
       <div class="module-info">
-        <div class="view-heading"><span><i></i> ARCHIVE ACCESS</span><span>02 / 04</span></div>
+        <div class="view-heading"><span><i></i> ARCHIVE ACCESS</span><span>02 / 10</span></div>
         <div class="console module-console">
           <div class="console-strip"><span><b>///</b> FIELD RECORDS</span><span>GITHUB</span></div>
           <div class="module-body"><p class="micro-label">PUBLIC PROFILE DATA</p><h1 id="archive-title" tabindex="-1">Field Notes</h1><p>GitHub in numbers.</p>
@@ -152,7 +186,7 @@
     <section class="screen module-screen" id="signal" data-screen="signal" aria-labelledby="signal-title">
       <div class="module-art signal-art" aria-hidden="true"><span>INCOMING TRANSMISSION</span><div class="radar"><i></i><i></i><svg><use href="#i-signal"/></svg></div><strong>ON AIR</strong></div>
       <div class="module-info">
-        <div class="view-heading"><span><i></i> SIGNAL SEARCH</span><span>03 / 04</span></div>
+        <div class="view-heading"><span><i></i> SIGNAL SEARCH</span><span>03 / 10</span></div>
         <div class="console module-console">
           <div class="console-strip"><span><b>///</b> EXTERNAL CHANNELS</span><span>CONNECTED</span></div>
           <div class="module-body"><p class="micro-label">OPEN TRANSMISSION</p><h1 id="signal-title" tabindex="-1">Signal Links</h1><p>Find me elsewhere.</p>
@@ -166,11 +200,142 @@
     <section class="screen module-screen" id="credits" data-screen="credits" aria-labelledby="credits-title">
       <div class="module-art credits-art" aria-hidden="true"><span>END / OF / TRANSMISSION</span><svg><use href="#i-tape"/></svg><strong>FIN.</strong></div>
       <div class="module-info">
-        <div class="view-heading"><span><i></i> PLAYBACK COMPLETE</span><span>04 / 04</span></div>
+        <div class="view-heading"><span><i></i> PLAYBACK COMPLETE</span><span>04 / 10</span></div>
         <div class="console module-console">
           <div class="console-strip"><span><b>///</b> TERMINAL LOG</span><span>END</span></div>
           <div class="module-body"><p class="micro-label">END OF TAPE</p><h1 id="credits-title" tabindex="-1">Thanks for reading!</h1><p>…now go home. I need coffee. ♡</p>
             <div class="terminal-links"><a href="#city"><svg aria-hidden="true"><use href="#i-home"/></svg>Back to City<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#agent"><svg aria-hidden="true"><use href="#i-back"/></svg>Replay Agent File<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen module-screen district district-commissions" id="commissions" data-screen="commissions" aria-labelledby="commissions-title">
+      <div class="module-art district-art" aria-hidden="true"><span>ISSUE 001 / MISSION BOARD</span><div class="district-emblem"><svg><use href="#i-flag"/></svg></div><strong>JOBS</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> COMMISSION BOARD</span><span>05 / 10</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> MISSION LOG</span><span>03 FILES</span></div>
+          <div class="module-body" data-detail-group><p class="micro-label">PERSONAL QUESTS</p><h1 id="commissions-title" tabindex="-1">Commissions</h1><p>Three quests from my side of the screen.</p>
+            <div class="selector" role="group" aria-label="Select a commission">
+              <button type="button" data-detail="quest-anatomy" aria-pressed="true"><svg aria-hidden="true"><use href="#i-pulse"/></svg><strong>Anatomy</strong><small>01</small></button>
+              <button type="button" data-detail="quest-terminal" aria-pressed="false"><svg aria-hidden="true"><use href="#i-code"/></svg><strong>Terminal</strong><small>02</small></button>
+              <button type="button" data-detail="quest-coffee" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cup"/></svg><strong>Refill</strong><small>03</small></button>
+            </div>
+            <div class="detail-box district-detail" aria-live="polite">
+              <div id="quest-anatomy"><h2>Survive anatomy</h2><p>Objective: get through the next chapter without declaring war on the textbook.</p><a class="inline-link" href="#skills">View Skills ↗</a></div>
+              <div id="quest-terminal"><h2>Build the terminal</h2><p>Objective: give my little corner of the web a game menu.</p><a class="inline-link" href="#archive">View Field Notes ↗</a></div>
+              <div id="quest-coffee"><h2>Emergency refill</h2><p>Objective: secure one cup before starting the next chapter.</p><a class="inline-link" href="#cafe">Visit the Café ↗</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen module-screen district district-discs" id="discs" data-screen="discs" aria-labelledby="discs-title" data-disc-theme="focus">
+      <div class="module-art district-art" aria-hidden="true"><span>VISUAL PLAYER / NO AUDIO</span><div class="vinyl"><div class="vinyl-label"><svg><use href="#i-disc"/></svg></div></div><strong>SPIN</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> LISTENING ROOM</span><span>06 / 10</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> DRIVE DISC DECK</span><span>03 DISCS</span></div>
+          <div class="module-body" data-detail-group><p class="micro-label">VISUAL PLAYBACK</p><h1 id="discs-title" tabindex="-1">Drive Discs</h1><p>Pick a record, then spin it up to see its visualizer.</p>
+            <div class="selector" role="group" aria-label="Select a drive disc">
+              <button type="button" data-detail="record-focus" data-disc="focus" aria-pressed="true"><svg aria-hidden="true"><use href="#i-disc"/></svg><strong>Focus</strong><small>01</small></button>
+              <button type="button" data-detail="record-night" data-disc="night" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg><strong>Night</strong><small>02</small></button>
+              <button type="button" data-detail="record-rush" data-disc="rush" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bolt"/></svg><strong>Rush</strong><small>03</small></button>
+            </div>
+            <div class="detail-box district-detail" aria-live="polite">
+              <div id="record-focus"><h2>Focus Loop</h2><p>Green grooves for quiet study sessions.</p></div>
+              <div id="record-night"><h2>Night Tape</h2><p>Purple grooves for a blinking cursor at 3 a.m.</p></div>
+              <div id="record-rush"><h2>Caffeine Rush</h2><p>Orange grooves for one last burst of energy.</p></div>
+            </div>
+            <div class="module-controls"><button type="button" class="tiny-button enhance" data-spin aria-pressed="false">Spin record</button><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen module-screen district district-cafe" id="cafe" data-screen="cafe" aria-labelledby="cafe-title">
+      <div class="module-art district-art" aria-hidden="true"><span>COUNTER 01 / OPEN LATE</span><div class="district-emblem cafe-emblem"><i></i><i></i><i></i><svg><use href="#i-cup"/></svg></div><strong>BREW</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> CAFFEINE STATION</span><span>07 / 10</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> CAFÉ COUNTER</span><span>OPEN</span></div>
+          <div class="module-body" data-detail-group><p class="micro-label">CAFFEINATED</p><h1 id="cafe-title" tabindex="-1">Café</h1><p>Pick a drink and brew yourself a virtual cup.</p>
+            <div class="selector" role="group" aria-label="Choose a drink">
+              <button type="button" data-detail="cup-espresso" data-drink="Espresso" aria-pressed="true"><svg aria-hidden="true"><use href="#i-bolt"/></svg><strong>Espresso</strong><small>01</small></button>
+              <button type="button" data-detail="cup-latte" data-drink="Latte" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cup"/></svg><strong>Latte</strong><small>02</small></button>
+              <button type="button" data-detail="cup-decaf" data-drink="Decaf" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg><strong>Decaf</strong><small>03</small></button>
+            </div>
+            <div class="detail-box district-detail" aria-live="polite">
+              <div id="cup-espresso"><h2>Espresso</h2><p>Small cup. Big energy.</p></div>
+              <div id="cup-latte"><h2>Latte</h2><p>A little warm-up for a long study session.</p></div>
+              <div id="cup-decaf"><h2>Decaf</h2><p>For the nights when sleep wins.</p></div>
+            </div>
+            <div class="module-controls enhance"><button type="button" class="tiny-button" data-brew>Brew cup</button><p class="module-status" data-brew-status role="status"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen module-screen district district-gadgets" id="gadgets" data-screen="gadgets" aria-labelledby="gadgets-title">
+      <div class="module-art district-art" aria-hidden="true"><span>INVENTORY / EQUIPPABLE</span><div class="district-emblem"><svg><use href="#i-box"/></svg></div><strong>GEAR</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> GADGET BAY</span><span>08 / 10</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> INVENTORY</span><span>03 ITEMS</span></div>
+          <div class="module-body" data-detail-group><p class="micro-label">KITTED OUT</p><h1 id="gadgets-title" tabindex="-1">Gadget Bay</h1><p>Inspect the gear and pick what to equip.</p>
+            <div class="selector" role="group" aria-label="Select a gadget">
+              <button type="button" data-detail="item-keyboard" data-item="Mechanical keyboard" aria-pressed="true"><svg aria-hidden="true"><use href="#i-code"/></svg><strong>Keys</strong><small>01</small></button>
+              <button type="button" data-detail="item-notes" data-item="Pocket notebook" aria-pressed="false"><svg aria-hidden="true"><use href="#i-archive"/></svg><strong>Notes</strong><small>02</small></button>
+              <button type="button" data-detail="item-charm" data-item="Lucky charm" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg><strong>Charm</strong><small>03</small></button>
+            </div>
+            <div class="detail-box district-detail" aria-live="polite">
+              <div id="item-keyboard"><h2>Mechanical keyboard</h2><p>For coding, late edits, and aggressive backspacing.</p></div>
+              <div id="item-notes"><h2>Pocket notebook</h2><p>Half study notes, half doodles in the margins.</p></div>
+              <div id="item-charm"><h2>Lucky charm</h2><p>Small enough to carry into any boss fight. ♡</p></div>
+            </div>
+            <div class="module-controls enhance"><button type="button" class="tiny-button" data-equip>Equip gadget</button><p class="module-status" data-equip-status role="status"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen module-screen district district-stickers" id="stickers" data-screen="stickers" aria-labelledby="stickers-title">
+      <div class="module-art district-art sticker-art" aria-hidden="true"><span>STICKER SHEET / REACTION ARCHIVE</span><img src="nuh-uh.jpg" width="240" height="288" alt="" id="sticker-preview"><strong>INK</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> STICKER VAULT</span><span>09 / 10</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> REACTION FILES</span><span>03 PRINTS</span></div>
+          <div class="module-body" data-detail-group><p class="micro-label">FROM THE MANGA ZINE</p><h1 id="stickers-title" tabindex="-1">Sticker Vault</h1><p>Flip through the reactions from my old manga page.</p>
+            <div class="selector sticker-selector" role="group" aria-label="Select a sticker">
+              <button type="button" data-detail="sticker-no" data-sticker="nuh-uh.jpg" aria-pressed="true"><img src="nuh-uh.jpg" alt=""><strong>Nuh-uh</strong></button>
+              <button type="button" data-detail="sticker-huh" data-sticker="confused.jpg" aria-pressed="false"><img src="confused.jpg" alt=""><strong>Huh?</strong></button>
+              <button type="button" data-detail="sticker-eyes" data-sticker="puppy-eyes.jpg" aria-pressed="false"><img src="puppy-eyes.jpg" alt=""><strong>Puppy eyes</strong></button>
+            </div>
+            <div class="detail-box district-detail" aria-live="polite">
+              <div id="sticker-no"><h2>Nuh-uh.</h2><p>A raised finger and a very smug little blob.</p></div>
+              <div id="sticker-huh"><h2>…Excuse me?</h2><p>A confused reaction for the things I have to read twice.</p></div>
+              <div id="sticker-eyes"><h2>Puppy eyes</h2><p>A little round doodle looking as innocent as possible.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen module-screen district district-system" id="system" data-screen="system" aria-labelledby="system-title">
+      <div class="module-art district-art" aria-hidden="true"><span>DIAGNOSTICS / ADS REV. 02</span><div class="district-emblem"><svg><use href="#i-settings"/></svg></div><strong>SYS</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> TERMINAL SETTINGS</span><span>10 / 10</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> SYSTEM MENU</span><span>ONLINE</span></div>
+          <div class="module-body"><p class="micro-label">LOCAL CONTROLS</p><h1 id="system-title" tabindex="-1">System</h1><p>Adjust terminal motion or replay the boot sequence.</p>
+            <div class="settings-controls enhance" role="group" aria-label="Motion and boot controls">
+              <button type="button" class="tiny-button" data-motion aria-pressed="false">Reduce motion</button>
+              <button type="button" class="tiny-button" data-replay>Replay boot</button>
+            </div>
+            <p class="module-status" data-motion-status role="status"></p>
+            <div class="terminal-links"><a href="#city"><svg aria-hidden="true"><use href="#i-home"/></svg>Return to City<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
           </div>
         </div>
       </div>
@@ -186,6 +351,18 @@
       </nav>
     </section>
 
+    <section class="directory district-directory" aria-labelledby="district-directory-title">
+      <div class="directory-head"><h2 id="district-directory-title"><span>///</span> CITY DISTRICTS</h2><span>06 LOCATIONS <b>▾</b></span></div>
+      <nav class="directory-grid district-grid" aria-label="City district directory">
+        <a class="route-card card-commissions" href="#commissions" data-nav="commissions"><div class="card-image" aria-hidden="true"><svg><use href="#i-flag"/></svg></div><span class="card-text"><small>05 / QUESTS</small><strong>Commissions</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-discs" href="#discs" data-nav="discs"><div class="card-image" aria-hidden="true"><svg><use href="#i-disc"/></svg></div><span class="card-text"><small>06 / PLAYBACK</small><strong>Drive Discs</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-cafe" href="#cafe" data-nav="cafe"><div class="card-image" aria-hidden="true"><svg><use href="#i-cup"/></svg></div><span class="card-text"><small>07 / REFILL</small><strong>Café</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-gadgets" href="#gadgets" data-nav="gadgets"><div class="card-image" aria-hidden="true"><svg><use href="#i-box"/></svg></div><span class="card-text"><small>08 / GEAR</small><strong>Gadget Bay</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-stickers" href="#stickers" data-nav="stickers"><div class="card-image" aria-hidden="true"><img src="nuh-uh.jpg" alt=""></div><span class="card-text"><small>09 / ART</small><strong>Sticker Vault</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-system" href="#system" data-nav="system"><div class="card-image" aria-hidden="true"><svg><use href="#i-settings"/></svg></div><span class="card-text"><small>10 / CONFIG</small><strong>System</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      </nav>
+    </section>
+
     <footer class="footer">
       <a href="https://github.com/audiodistorting-sys">@AUDIODISTORTING-SYS</a>
       <span><i></i> SYSTEM ONLINE</span>
@@ -193,6 +370,6 @@
     </footer>
   </main>
 
-  <div class="wipe" aria-hidden="true" hidden><div class="wipe-field"><span>///</span><span>///</span></div><div class="wipe-band"><span>●</span><b>AGENT SELECT</b><span>●</span></div><div class="wipe-caption">AUDIO DISTORTING SYSTEM <span>///</span></div></div>
+  <div class="wipe" aria-hidden="true" hidden><div class="wipe-field"><span>///</span><span>///</span></div><div class="wipe-band"><span>●</span><b>AGENT SELECT</b><span>●</span></div><div class="wipe-caption">AUDIO DISTORTING SYSTEM <span>///</span><i></i></div></div>
 </body>
 </html>
