@@ -20,6 +20,7 @@ const labels = {
   gadgets: 'GADGET BAY',
   stickers: 'SKETCH ARCHIVE',
   system: 'SYSTEM MENU',
+  mei: 'MEI’S ORBIT',
 };
 
 let renderedRoute;

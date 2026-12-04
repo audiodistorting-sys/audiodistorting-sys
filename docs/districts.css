@@ -50,6 +50,71 @@
 .card-stickers { --card-accent: #ef97c9; }
 .card-system { --card-accent: #b8d5d2; }
 .card-credits { --card-accent: var(--yellow); }
+.card-mei { --card-accent: #dfb7ff; grid-column: 1 / -1; grid-template-columns: clamp(52px, 11%, 125px) minmax(0, 1fr) auto; }
+.card-mei .card-image::before { background: var(--pattern), linear-gradient(135deg, #533153, #171021); }
+.terminal-links .mei-city-link { grid-column: 1 / -1; border-color: #886596; background: linear-gradient(105deg, #2f1b39, #111018); color: #f2dcff; }
+.mei-city-link:is(:hover, :focus-visible) { border-color: #dfb7ff; }
+.mei-city-link :is(b, svg) { color: #dfb7ff; }
+
+/* A separate observatory for Mei's dedication. */
+.mei-screen { --orbit-accent: #dfb7ff; padding: clamp(16px, 3vw, 36px) 0 24px; }
+.mei-screen .view-heading i { background: var(--orbit-accent); box-shadow: 0 0 12px #dba7ff9c; }
+.mei-console { border-color: #624671; }
+.mei-console .console-strip { border-color: #624671; background: var(--pattern), #2b2037; color: #ebd9f4; }
+.mei-console :is(.console-strip b, .micro-label) { color: var(--orbit-accent); }
+.mei-observatory { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); background: #05050b; }
+.mei-dedication {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 13px;
+  padding: clamp(25px, 4vw, 54px) clamp(12px, 2vw, 30px);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 24%, #2c183c, transparent 64%), linear-gradient(135deg, #130e1e, #080710);
+  border-inline-end: 1px solid #503759;
+}
+.mei-avatar {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(94px, 12vw, 145px);
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  padding: 6px;
+  border: 1px solid var(--orbit-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 27px #bd81ed45, inset 0 0 12px #bd81ed35;
+}
+.mei-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed #c39bd18c;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: scan 32s linear infinite;
+}
+.mei-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.mei-dedication h1 { color: #f7eaff; font: 700 clamp(23px, 3vw, 42px)/1.12 system-ui, sans-serif; text-shadow: 0 0 21px #e098f180; }
+.mei-dedication > p:last-child { max-width: 33ch; color: #dacde4; font-size: clamp(14px, 1.4vw, 17px); line-height: 1.55; }
+.mei-horizon { position: relative; display: grid; align-items: center; min-width: 0; overflow: hidden; }
+.mei-horizon img { display: block; width: 100%; height: auto; }
+.mei-horizon figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px clamp(12px, 2vw, 24px);
+  color: #f1d8b4;
+  background: linear-gradient(transparent, #08050bea);
+  font: 10px/1.3 var(--mono);
+  letter-spacing: .13em;
+}
+@media (max-width: 730px) {
+  .mei-observatory { grid-template-columns: minmax(0, 1fr); }
+  .mei-dedication { border-inline-end: 0; border-bottom: 1px solid #503759; }
+}
 
 /* Skills console: paired training pods above the color-coded discs. */
 .skill-mode { background: var(--pattern), radial-gradient(at 55% 0, #30332a, #161814 68%); }
