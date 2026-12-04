@@ -3,148 +3,196 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kris ou isa · personal page</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Dela+Gothic+One&family=Special+Elite&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="stats.js?v=4"></script>
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="The personal terminal of Kris, also known as Isa. Browse the agent file, GitHub archive, and signal links.">
+  <title>Kris ou Isa — Audio Distorting System</title>
+  <link rel="icon" href="terminal.svg?v=5" type="image/svg+xml">
+  <link rel="preload" href="profile.jpg" as="image">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="stats.js?v=5"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="folio"><span>Audio Distorting Press</span><span class="folio-mid" aria-hidden="true">✦ ·✦· ━━ ✶ ━━ ·✦· ✦</span><span>No. 001 / personal issue</span></p>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-6 6 6 6M4 11h11a4 4 0 0 1 0 8h-3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M10 20v-7h4v7"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8m-10 4h6"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4-8.4a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 13c4-5-2-11-8-6-6-5-12 1-8 6l8 8z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8zm14 1h2a3 3 0 0 1 0 6h-2M7 5V3m5 2V3M2 22h17"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 16A9 9 0 0 1 9 4a9 9 0 1 0 11 12z"/></symbol>
+    <symbol id="i-tape" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m6 19 2-4h8l2 4"/><circle cx="8" cy="10" r="2"/><circle cx="16" cy="10" r="2"/><path d="M8 8h8m-8 4h8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4H4v12h1"/></symbol>
+  </svg>
 
-      <div class="cover">
-        <figure class="portrait panel">
-          <img src="profile.jpg" width="618" height="618" alt="Kris’s manga avatar: a dark-haired character smiling behind round glasses.">
-          <p class="thought" id="thought" aria-label="Thinking: caffeine">Caffeine...</p>
-          <figcaption>FIG. 01 / KRIS</figcaption>
-          <span class="sfx sfx-doki" aria-hidden="true">DOKI DOKI!!</span>
-        </figure>
-
-        <div class="title-block panel">
-          <div class="speed" aria-hidden="true"></div>
-          <p class="chapter">CHAPTER 01 ✦ VOL. ∞</p>
-          <p class="eyebrow">A pocket zine by</p>
-          <h1 aria-label="kris ou isa">
-            <span>k</span><span>r</span><span>i</span><span>s</span>
-            <small>ou</small>
-            <span>i</span><span>s</span><span>a</span>
-          </h1>
-          <p class="offline">CAFFEINATED.</p>
-          <p class="vert" aria-hidden="true">カフェイン中毒</p>
-          <img class="cat" src="nuh-uh.jpg?v=4" width="240" height="288" alt="A doodle holding up a giant finger next to a smug little blob.">
-          <p class="cat-hi" aria-hidden="true">nuh uh.</p>
-        </div>
-
-        <div class="art panel">
-          <img src="ink-eye.svg" alt="An ink-drawn manga eye with a star reflected in its iris.">
-          <p class="bubble">oh, hi ♡</p>
-          <span class="sfx sfx-ba" aria-hidden="true">BA-DUM!</span>
-        </div>
+  <div class="world" aria-hidden="true"><span>AUDIO<br>DISTORTING</span><span>システム // 001</span></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="home-tools">
+        <button class="back icon-button" type="button" aria-label="Go back" title="Go back" data-back hidden><svg><use href="#i-back"/></svg></button>
+        <a class="city-button" href="#city" data-nav="city"><svg aria-hidden="true"><use href="#i-home"/></svg> City</a>
       </div>
+      <p class="wordmark"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span>AUDIO DISTORTING<small>PERSONAL SYSTEM // 001</small></span></p>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#agent" data-nav="agent" aria-current="page"><svg aria-hidden="true"><use href="#i-agent"/></svg> Agent</a>
+        <a href="#archive" data-nav="archive"><svg aria-hidden="true"><use href="#i-archive"/></svg> Archive</a>
+        <a href="#signal" data-nav="signal"><svg aria-hidden="true"><use href="#i-signal"/></svg> Signal</a>
+      </nav>
+    </div>
+  </header>
 
-      <p class="caption"><span>Fig. 01 — a little corner of the web</span><strong>she/her　།†　9teen</strong></p>
-    </header>
+  <main id="terminal" class="terminal">
+    <section class="screen screen-agent" id="agent" data-screen="agent" aria-label="Agent profile">
+      <div class="agent-stage">
+        <div class="art-stage">
+          <div class="film" aria-hidden="true"><div class="film-type"><b>01</b><span>AUDIO<br>DISTORTING</span><svg><use href="#i-bolt"/></svg><span>AGENT<br>FILES</span><b>01</b></div></div>
+          <div class="art-grid" aria-hidden="true"></div>
+          <div class="art-stencil" aria-hidden="true">AGENT<br>SELECT</div>
+          <figure class="agent-art">
+            <img src="profile.jpg" width="618" height="618" alt="Kris’s manga avatar smiling behind round glasses.">
+            <figcaption><span>01 / 01</span> AGENT VISUAL RECORD <span>✛</span></figcaption>
+          </figure>
+          <div class="art-pin" aria-hidden="true">✛</div>
+          <div class="portrait-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span><strong>Kris</strong><small>CAFFEINATED</small></span></div>
+          <div class="art-coordinates" aria-hidden="true">FIG.01 <i></i> ADS–001</div>
+        </div>
 
-    <p class="stars" aria-hidden="true"><span>╭━━ ·✦· ━━━</span><span> ✶ </span><span>━━━ ·✦· ━━╮</span></p>
+        <div class="agent-info">
+          <div class="view-heading"><span><i></i> AGENT SELECT</span><span>01 / 01</span></div>
+          <div class="console agent-console">
+            <div class="console-strip"><span><b>///</b> AGENT INFO</span><span>FILE NO. 001</span></div>
+            <header class="identity">
+              <div><p class="faction"><svg aria-hidden="true"><use href="#i-bolt"/></svg> Audio Distorting System</p><h1 tabindex="-1">Kris <small>ou</small> Isa</h1><p class="identity-meta">SHE / HER <i></i> 9TEEN</p></div>
+              <div class="rank" aria-label="S rank"><strong>S</strong><small>RANK</small></div>
+            </header>
 
-    <section class="notebook" aria-labelledby="notebook-title">
-      <p class="eyebrow">01 / inside the issue</p>
-      <h2 id="notebook-title" class="reveal">Meet the author.</h2>
+            <section class="mode stats-mode" id="stats" data-mode="stats" aria-label="Base stats">
+              <div class="loadout"><span class="level">Lv. 19 <b aria-hidden="true">»</b></span><span><svg aria-hidden="true"><use href="#i-bolt"/></svg> Electric</span><span><svg aria-hidden="true"><use href="#i-code"/></svg> Support</span></div>
+              <dl class="meters">
+                <div><dt>Caffeine</dt><dd><meter min="0" max="100" value="96" aria-label="Caffeine">96%</meter><strong>96%</strong></dd></div>
+                <div><dt>Sleep</dt><dd><meter min="0" max="100" value="8" aria-label="Sleep">8%</meter><strong>08%</strong></dd></div>
+                <div><dt>Studying</dt><dd><meter min="0" max="100" value="73" aria-label="Studying">73%</meter><strong>73%</strong></dd></div>
+                <div><dt>Coding</dt><dd><meter min="0" max="100" value="61" aria-label="Coding">61%</meter><strong>61%</strong></dd></div>
+              </dl>
+              <p class="bio">Hi, I’m Kris! Isa works too. Medical student, programmer, and caffeine enjoyer. Welcome to my little corner of the web. <span>♡</span></p>
+            </section>
 
-      <div class="panels">
-        <article class="panel reveal speedlines">
-          <p class="narr">— MEANWHILE, AT 3AM...</p>
-          <p class="stamp">01 / 03</p>
-          <h3>About me.</h3>
-          <p class="say">hi, i’m kris! isa works too. she/her, 9teen. welcome to my little corner of the web ♡</p>
-          <div class="huh" aria-hidden="true">
-            <p class="say say-small say-right">...excuse me?</p>
-            <img src="confused.jpg?v=4" width="300" height="350" alt="" loading="lazy">
+            <section class="mode" id="skills" data-mode="skills" aria-label="Skills">
+              <div class="skill-options" aria-label="Select a skill">
+                <button type="button" data-detail="skill-code" aria-label="Programming" aria-pressed="true"><svg><use href="#i-code"/></svg><small>01</small></button>
+                <button type="button" data-detail="skill-study" aria-label="Medicine" aria-pressed="false"><svg><use href="#i-pulse"/></svg><small>02</small></button>
+                <button type="button" data-detail="skill-caffeine" aria-label="Caffeine" aria-pressed="false"><svg><use href="#i-cup"/></svg><small>03</small></button>
+                <button type="button" data-detail="skill-anatomy" aria-label="Anatomy" aria-pressed="false"><svg><use href="#i-bolt"/></svg><small>04</small></button>
+              </div>
+              <div class="detail-box" aria-live="polite">
+                <div id="skill-code"><h2>Programming</h2><p>I code things, including this little corner of the web.</p></div>
+                <div id="skill-study"><h2>Medicine</h2><p>Medical student. Currently fighting the anatomy syllabus.</p></div>
+                <div id="skill-caffeine"><h2>Caffeine boost</h2><p>Caffeine… caffeine… oh, hi ♡</p></div>
+                <div id="skill-anatomy"><h2>Anatomy overload</h2><p>I’ve had enough with anatomy already!!</p><button class="tiny-button" type="button" data-poke aria-pressed="false">(・_・;) <span>POKE ME</span></button></div>
+              </div>
+            </section>
+
+            <section class="mode" id="equipment" data-mode="equipment" aria-label="Equipment">
+              <div class="gear-options" aria-label="Select equipment">
+                <button type="button" data-detail="gear-night" aria-label="Night shift" aria-pressed="false"><svg><use href="#i-moon"/></svg></button>
+                <button type="button" data-detail="gear-cup" aria-label="Emergency coffee" aria-pressed="true"><svg><use href="#i-cup"/></svg></button>
+                <button type="button" data-detail="gear-heart" aria-label="Heart charm" aria-pressed="false"><svg><use href="#i-heart"/></svg></button>
+              </div>
+              <div class="detail-box" aria-live="polite">
+                <div id="gear-night"><h2>Night shift</h2><p>Meanwhile, at 3 a.m.…</p></div>
+                <div id="gear-cup"><h2>Emergency coffee</h2><p>Standard issue. Never leave home without it.</p></div>
+                <div id="gear-heart"><h2>Heart charm</h2><p>Already taken ♡ I’m in a relationship.</p></div>
+              </div>
+            </section>
           </div>
-        </article>
 
-        <article class="panel reveal tone">
-          <p class="stamp">02 / 03</p>
-          <img class="sticker" src="rin.gif?v=4" width="200" height="200" alt="A sketchy anime girl pouting with big shiny eyes.">
-          <h3>In the margins.</h3>
-          <p class="say">medical student, programmer, and caffeine enjoyer. this little zine is one of the things i’ve coded ♡</p>
-        </article>
-
-        <article class="panel reveal dark">
-          <p class="stamp">03 / 03</p>
-          <img class="sticker sticker-r" src="puppy-eyes.jpg?v=4" width="220" height="220" alt="A round doodle making big puppy eyes.">
-          <h3>Already taken ♡</h3>
-          <p class="say">a little note so there’s no guessing: i’m in a relationship ♡</p>
-        </article>
-      </div>
-
-      <div class="strip">
-        <div class="panel reveal meters">
-          <p class="narr">CURRENT STATUS</p>
-          <div class="meter"><span>CAFFEINE</span><div class="bar"><i style="--v: 96%"></i></div></div>
-          <div class="meter"><span>SLEEP</span><div class="bar"><i style="--v: 8%"></i></div></div>
-          <div class="meter"><span>STUDYING</span><div class="bar"><i style="--v: 73%"></i></div></div>
-          <div class="meter"><span>CODING</span><div class="bar"><i style="--v: 61%"></i></div></div>
-        </div>
-
-        <div class="panel reveal tone shout-panel">
-          <p class="shout">I'VE HAD ENOUGH<br>WITH ANATOMY<br>ALREADY!!</p>
-          <button class="face" type="button" aria-label="Poke Kris" aria-pressed="false">
-            <span class="face-a" aria-hidden="true">(・_・;)</span>
-            <span class="face-b" aria-hidden="true">(╥﹏╥)</span>
-            <span class="sweat" aria-hidden="true">💧</span>
-          </button>
-          <p class="hint" aria-hidden="true">poke me</p>
+          <nav class="mode-nav" aria-label="Agent details">
+            <button type="button" class="mode-arrow icon-button" data-mode-step="-1" aria-label="Previous agent detail" title="Previous agent detail"><svg><use href="#i-chevron"/></svg></button>
+            <div class="mode-links"><a href="#stats" data-nav="stats" aria-current="page">Base Stats</a><a href="#skills" data-nav="skills">Skills</a><a href="#equipment" data-nav="equipment">Equipment</a></div>
+            <button type="button" class="mode-arrow icon-button" data-mode-step="1" aria-label="Next agent detail" title="Next agent detail"><svg><use href="#i-chevron"/></svg></button>
+          </nav>
         </div>
       </div>
     </section>
 
-    <p class="stars" aria-hidden="true"><span>┌── •°  ∘ </span><span> ☾ </span><span> ∘  °• ──┐</span></p>
-
-    <nav class="socials" aria-labelledby="socials-title">
-      <p class="eyebrow">02 / link index</p>
-      <h2 id="socials-title" class="reveal">Find me elsewhere.</h2>
-      <ul>
-        <li><a class="btn" href="https://github.com/audiodistorting-sys">GitHub <span aria-hidden="true">↗</span></a></li>
-        <li><a class="btn" href="https://www.tiktok.com/@kusurium">TikTok <span aria-hidden="true">↗</span></a></li>
-        <li><a class="btn" href="https://www.roblox.com/users/9222110516/profile">Roblox <span aria-hidden="true">↗</span></a></li>
-        <li><a class="btn" href="https://www.instagram.com/kusurium/">Instagram <span aria-hidden="true">↗</span></a></li>
-      </ul>
-      <p class="discord">Add me on Discord:
-        <button class="copy" type="button" data-copy="dsbmpassiongooner"><code>dsbmpassiongooner</code><span class="copy-tag">click to copy</span></button>
-      </p>
-    </nav>
-
-    <p class="stars" aria-hidden="true"><span>╔══ *.·:·.☽ ✧ </span><span> ✦ </span><span> ✧ ☾.·:·.* ══╗</span></p>
-
-    <section aria-labelledby="stats-title">
-      <p class="eyebrow">03 / field notes</p>
-      <h2 id="stats-title" class="reveal">GitHub in numbers.</h2>
-      <dl class="reveal">
-        <div><dt>Public repos</dt><dd id="public_repos">—</dd></div>
-        <div><dt>Followers</dt><dd id="followers">—</dd></div>
-        <div><dt>Following</dt><dd id="following">—</dd></div>
-      </dl>
-      <p id="status" role="status"></p>
-      <noscript>Enable JavaScript to see current counts, or visit my profile below.</noscript>
+    <section class="screen module-screen" id="city" data-screen="city" aria-labelledby="city-title">
+      <div class="module-art city-art" aria-hidden="true"><span>ADS / 001</span><img src="terminal.svg" alt=""><strong>CITY</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> PERSONAL TERMINAL</span><span>00 / 04</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> CITY DIRECTORY</span><span>ONLINE</span></div>
+          <div class="module-body"><p class="micro-label">AUDIO DISTORTING SYSTEM</p><h1 id="city-title" tabindex="-1">City</h1><p>Select a destination to browse my little corner of the web.</p>
+            <div class="terminal-links"><a href="#agent"><svg aria-hidden="true"><use href="#i-agent"/></svg>Agent Profile<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#archive"><svg aria-hidden="true"><use href="#i-archive"/></svg>Field Notes<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#signal"><svg aria-hidden="true"><use href="#i-signal"/></svg>Signal Links<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#credits"><svg aria-hidden="true"><use href="#i-tape"/></svg>End of Tape<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <details class="last-page">
-      <summary><span>▼ TURN TO THE LAST PAGE ▼</span></summary>
-      <div class="last-body">
-        <p class="last-big">THANKS FOR<br>READING!!</p>
-        <p class="say say-small">...now go home.<br>i need coffee.</p>
+    <section class="screen module-screen" id="archive" data-screen="archive" aria-labelledby="archive-title">
+      <div class="module-art archive-art" aria-hidden="true"><span>GITHUB / FIELD RECORDS</span><img src="ink-eye.svg" alt=""><strong>LOGS</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> ARCHIVE ACCESS</span><span>02 / 04</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> FIELD RECORDS</span><span>GITHUB</span></div>
+          <div class="module-body"><p class="micro-label">PUBLIC PROFILE DATA</p><h1 id="archive-title" tabindex="-1">Field Notes</h1><p>GitHub in numbers.</p>
+            <dl class="counts"><div><dt>Public repos</dt><dd id="public_repos">—</dd></div><div><dt>Followers</dt><dd id="followers">—</dd></div><div><dt>Following</dt><dd id="following">—</dd></div></dl>
+            <p class="status" id="status" role="status"></p>
+            <noscript><p class="status">Enable JavaScript to see live counts.</p></noscript>
+            <div class="terminal-links"><a href="https://github.com/audiodistorting-sys?tab=repositories"><svg aria-hidden="true"><use href="#i-code"/></svg>Browse repositories<svg aria-hidden="true"><use href="#i-up"/></svg></a></div>
+          </div>
+        </div>
       </div>
-    </details>
+    </section>
 
-    <footer>
-      <span>@audiodistorting-sys</span>
-      <span class="to-be" aria-hidden="true">TO BE CONTINUED →</span>
-      <a href="https://github.com/audiodistorting-sys?tab=repositories">Flip to repositories →</a>
+    <section class="screen module-screen" id="signal" data-screen="signal" aria-labelledby="signal-title">
+      <div class="module-art signal-art" aria-hidden="true"><span>INCOMING TRANSMISSION</span><div class="radar"><i></i><i></i><svg><use href="#i-signal"/></svg></div><strong>ON AIR</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> SIGNAL SEARCH</span><span>03 / 04</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> EXTERNAL CHANNELS</span><span>CONNECTED</span></div>
+          <div class="module-body"><p class="micro-label">OPEN TRANSMISSION</p><h1 id="signal-title" tabindex="-1">Signal Links</h1><p>Find me elsewhere.</p>
+            <div class="terminal-links"><a href="https://github.com/audiodistorting-sys"><b>01</b>GitHub<svg aria-hidden="true"><use href="#i-up"/></svg></a><a href="https://www.tiktok.com/@kusurium"><b>02</b>TikTok<svg aria-hidden="true"><use href="#i-up"/></svg></a><a href="https://www.roblox.com/users/9222110516/profile"><b>03</b>Roblox<svg aria-hidden="true"><use href="#i-up"/></svg></a><a href="https://www.instagram.com/kusurium/"><b>04</b>Instagram<svg aria-hidden="true"><use href="#i-up"/></svg></a></div>
+            <div class="discord"><div><span>DISCORD</span><code>dsbmpassiongooner</code></div><button class="tiny-button copy" type="button" data-copy="dsbmpassiongooner" aria-label="Copy Discord username"><svg aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-tag" role="status">Copy</span></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen module-screen" id="credits" data-screen="credits" aria-labelledby="credits-title">
+      <div class="module-art credits-art" aria-hidden="true"><span>END / OF / TRANSMISSION</span><svg><use href="#i-tape"/></svg><strong>FIN.</strong></div>
+      <div class="module-info">
+        <div class="view-heading"><span><i></i> PLAYBACK COMPLETE</span><span>04 / 04</span></div>
+        <div class="console module-console">
+          <div class="console-strip"><span><b>///</b> TERMINAL LOG</span><span>END</span></div>
+          <div class="module-body"><p class="micro-label">END OF TAPE</p><h1 id="credits-title" tabindex="-1">Thanks for reading!</h1><p>…now go home. I need coffee. ♡</p>
+            <div class="terminal-links"><a href="#city"><svg aria-hidden="true"><use href="#i-home"/></svg>Back to City<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#agent"><svg aria-hidden="true"><use href="#i-back"/></svg>Replay Agent File<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory" aria-labelledby="directory-title">
+      <div class="directory-head"><h2 id="directory-title"><span>///</span> TERMINAL DIRECTORY</h2><span>SELECT MODULE <b>▾</b></span></div>
+      <nav class="directory-grid" aria-label="Terminal directory">
+        <a class="route-card card-agent" href="#agent" data-nav="agent" aria-current="page"><div class="card-image" aria-hidden="true"><img src="profile.jpg" alt=""></div><span class="card-text"><small>01 / DOSSIER</small><strong>Agent Profile</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-archive" href="#archive" data-nav="archive"><div class="card-image" aria-hidden="true"><img src="ink-eye.svg" alt=""></div><span class="card-text"><small>02 / GITHUB</small><strong>Field Notes</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-signal" href="#signal" data-nav="signal"><div class="card-image" aria-hidden="true"><svg><use href="#i-signal"/></svg></div><span class="card-text"><small>03 / SOCIALS</small><strong>Signal Links</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a class="route-card card-credits" href="#credits" data-nav="credits"><div class="card-image" aria-hidden="true"><svg><use href="#i-tape"/></svg></div><span class="card-text"><small>04 / OUTRO</small><strong>End of Tape</strong></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      </nav>
+    </section>
+
+    <footer class="footer">
+      <a href="https://github.com/audiodistorting-sys">@AUDIODISTORTING-SYS</a>
+      <span><i></i> SYSTEM ONLINE</span>
+      <div class="page-controls"><button type="button" data-page-step="-1" title="Previous module" aria-label="Previous module"><svg><use href="#i-chevron"/></svg> Prev</button><button type="button" data-page-step="1" title="Next module" aria-label="Next module">Next <svg><use href="#i-chevron"/></svg></button></div>
     </footer>
   </main>
+
+  <div class="wipe" aria-hidden="true" hidden><div class="wipe-field"><span>///</span><span>///</span></div><div class="wipe-band"><span>●</span><b>AGENT SELECT</b><span>●</span></div><div class="wipe-caption">AUDIO DISTORTING SYSTEM <span>///</span></div></div>
 </body>
 </html>
