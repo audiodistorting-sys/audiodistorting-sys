@@ -18,7 +18,7 @@ const labels = {
   discs: 'DRIVE DISC DECK',
   cafe: 'CAFÉ COUNTER',
   gadgets: 'GADGET BAY',
-  stickers: 'STICKER VAULT',
+  stickers: 'SKETCH ARCHIVE',
   system: 'SYSTEM MENU',
 };
 
@@ -153,6 +153,13 @@ function selectDetail(button) {
   }
 }
 
+function stepArt(direction) {
+  const group = document.querySelector('#stickers [data-detail-group]');
+  const options = [...group.querySelectorAll('[data-detail]')];
+  const current = options.findIndex((option) => option.getAttribute('aria-pressed') === 'true');
+  selectDetail(options[(current + direction + options.length) % options.length]);
+}
+
 function spinDisc(button) {
   const playing = button.closest('.district').classList.toggle('is-playing');
   button.setAttribute('aria-pressed', String(playing));
@@ -252,6 +259,7 @@ document.addEventListener('click', (event) => {
     navigate(cycle(modeOrder, mode, Number(button.dataset.modeStep)));
   }
   if (button.dataset.detail) selectDetail(button);
+  if (button.dataset.artStep) stepArt(Number(button.dataset.artStep));
   if (button.hasAttribute('data-poke')) toggleReaction(button);
   if (button.dataset.copy) copyDiscord(button);
   if (button.hasAttribute('data-spin')) spinDisc(button);

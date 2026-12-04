@@ -25,6 +25,22 @@
 .route-card > svg { transition: translate .17s var(--ease); }
 .route-card:is(:hover, :focus-visible) > svg { translate: 3px 0; }
 .route-card:active { transform: translateY(1px) scale(.98); }
+
+/* Hover wiggle/float: a quick kick, then a gentle bob while hovered. */
+@keyframes wiggle-kick {
+  0% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-3px) rotate(-1.2deg); }
+  55% { transform: translateY(-4px) rotate(1.1deg); }
+  100% { transform: translateY(-3px) rotate(0); }
+}
+@keyframes float-bob {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(-6px); }
+}
+:is(.route-card, .selector button, .tiny-button, .page-controls button, .mode-links a, .city-button):is(:hover, :focus-visible) {
+  animation: wiggle-kick .34s var(--ease) both, float-bob .85s .34s ease-in-out infinite alternate;
+}
+.route-card:is(:hover, :focus-visible) { transform: none; }
 .district-directory { margin-top: 17px; }
 .district-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card-commissions { --card-accent: #e5d238; }
@@ -133,18 +149,20 @@
 .is-brewing .cafe-emblem i:nth-child(2) { animation-delay: .10s; }
 .is-brewing .cafe-emblem i:nth-child(3) { animation-delay: .19s; }
 @keyframes steam { 20% { opacity: .65; } 100% { translate: 5px -27px; scale: 2 1.35; opacity: 0; } }
-.sticker-art > img { max-height: 65%; width: 45%; background: #f5f2e9; object-fit: cover; border: 3px solid var(--district-color); box-shadow: 5px 6px #10110e; }
-.sticker-art > img.swapped { animation: sticker-swap .32s var(--ease) both; }
+.drawing-frame { position: relative; width: min(62%, 220px); max-height: 74%; aspect-ratio: 3 / 4; display: grid; overflow: hidden; background: #f5f2e9; border: 3px solid var(--district-color); box-shadow: 6px 7px #10110e; transform: rotate(-3deg); }
+.drawing-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.drawing-frame img.swapped { animation: sticker-swap .32s var(--ease) both; }
 @keyframes sticker-swap { from { opacity: .2; scale: .84; rotate: -10deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
 .selector { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 12px 0 9px; }
 .selector button { position: relative; min-width: 0; min-height: 58px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 5px; background: var(--pattern), #141511; border: 1px solid #515348; border-radius: 7px; box-shadow: 0 2px 0 #080908; transition: border-color .2s, background-color .2s, translate .2s var(--ease); }
-.selector button:hover { translate: 0 -2px; }
 .selector button:is(:hover, [aria-pressed='true']) { border-color: var(--district-color); background-color: color-mix(in srgb, var(--district-color) 15%, #141511); }
 .selector button[aria-pressed='true'] svg { animation: node-in .28s var(--ease) both; }
 .selector svg { font-size: 20px; color: var(--district-color); }
 .selector strong { font: italic 900 17px/1 var(--racing); overflow-wrap: anywhere; }
 .selector small { position: absolute; top: 5px; right: 5px; color: var(--muted); font: 9px/1 var(--mono); }
-.sticker-selector img { width: 32px; height: 29px; object-fit: cover; border-radius: 3px; }
+.sticker-selector-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sticker-selector img { width: 38px; height: 34px; object-fit: cover; border-radius: 3px; }
+.sticker-selector-grid img { width: 100%; height: 34px; }
 .district-detail { min-height: 62px; border-left: 2px solid var(--district-color); }
 .district .micro-label { color: var(--district-color); }
 .module-status { font: 11px/1.4 var(--mono); }
