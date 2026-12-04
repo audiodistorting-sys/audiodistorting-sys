@@ -144,6 +144,7 @@ function selectDetail(button) {
   if (button.dataset.disc) button.closest('.district').dataset.discTheme = button.dataset.disc;
   if (button.dataset.sticker) {
     const preview = document.getElementById('sticker-preview');
+    preview.parentElement.classList.toggle('landscape', button.hasAttribute('data-landscape'));
     if (preview.getAttribute('src') !== button.dataset.sticker) {
       preview.src = button.dataset.sticker;
       preview.classList.remove('swapped');

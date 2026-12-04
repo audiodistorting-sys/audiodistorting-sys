@@ -152,9 +152,18 @@
 .drawing-frame { position: relative; width: min(62%, 220px); max-height: 74%; aspect-ratio: 3 / 4; display: grid; overflow: hidden; background: #f5f2e9; border: 3px solid var(--district-color); box-shadow: 6px 7px #10110e; transform: rotate(-3deg); }
 .drawing-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 .drawing-frame img.swapped { animation: sticker-swap .32s var(--ease) both; }
-/* The hammerhead drawing is landscape: widen the frame and show it uncropped. */
-.district-stickers:has([data-detail='art-shark'][aria-pressed='true']) .drawing-frame { width: min(78%, 300px); aspect-ratio: 3 / 2; }
-.district-stickers:has([data-detail='art-shark'][aria-pressed='true']) .drawing-frame img { object-fit: contain; object-position: center; }
+/* Keep the full landscape drawing above the decorative ART label. */
+.drawing-frame.landscape {
+  z-index: 1;
+  width: min(78%, 340px);
+  aspect-ratio: 1100 / 751;
+}
+.drawing-frame.landscape img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  object-position: center;
+}
 @keyframes sticker-swap { from { opacity: .2; scale: .84; rotate: -10deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
 .selector { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 12px 0 9px; }
 .selector button { position: relative; min-width: 0; min-height: 58px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 5px; background: var(--pattern), #141511; border: 1px solid #515348; border-radius: 7px; box-shadow: 0 2px 0 #080908; transition: border-color .2s, background-color .2s, translate .2s var(--ease); }
