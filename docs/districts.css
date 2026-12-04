@@ -57,12 +57,15 @@
 .mei-city-link :is(b, svg) { color: #dfb7ff; }
 
 /* A separate observatory for Mei's dedication. */
+.mei-active { background: #000; }
+.mei-active .world { display: none; }
+.mei-active .topbar { background: #000; }
 .mei-screen { --orbit-accent: #dfb7ff; padding: clamp(16px, 3vw, 36px) 0 24px; }
 .mei-screen .view-heading i { background: var(--orbit-accent); box-shadow: 0 0 12px #dba7ff9c; }
 .mei-console { border-color: #624671; }
 .mei-console .console-strip { border-color: #624671; background: var(--pattern), #2b2037; color: #ebd9f4; }
 .mei-console :is(.console-strip b, .micro-label) { color: var(--orbit-accent); }
-.mei-observatory { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); background: #05050b; }
+.mei-observatory { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); background: #000; }
 .mei-dedication {
   display: grid;
   justify-items: center;
@@ -70,7 +73,7 @@
   gap: 13px;
   padding: clamp(25px, 4vw, 54px) clamp(12px, 2vw, 30px);
   text-align: center;
-  background: radial-gradient(ellipse at 50% 24%, #2c183c, transparent 64%), linear-gradient(135deg, #130e1e, #080710);
+  background: #000;
   border-inline-end: 1px solid #503759;
 }
 .mei-avatar {
@@ -106,14 +109,39 @@
   justify-content: space-between;
   gap: 8px;
   padding: 10px clamp(12px, 2vw, 24px);
-  color: #f1d8b4;
-  background: linear-gradient(transparent, #08050bea);
+  color: #e4d3e5;
+  background: linear-gradient(transparent, #000);
   font: 10px/1.3 var(--mono);
   letter-spacing: .13em;
 }
 @media (max-width: 730px) {
   .mei-observatory { grid-template-columns: minmax(0, 1fr); }
   .mei-dedication { border-inline-end: 0; border-bottom: 1px solid #503759; }
+}
+
+/* On entry, the ring stretches along the bright edge of the accretion disk. */
+.orbit-wipe .wipe-field { inset: 0; display: grid; place-items: center; padding: 0; background: #000; }
+.orbit-wipe .wipe-field span { display: none; }
+.orbit-wipe .wipe-field::after {
+  content: '';
+  width: min(94vw, 840px);
+  aspect-ratio: 16 / 9;
+  background: url('mei-lensed-horizon.webp') center / contain no-repeat;
+}
+.orbit-wipe .wipe-band { align-self: end; margin-bottom: 10vh; background: transparent; color: #f7edf8; }
+.orbit-wipe .wipe-band span { color: #dfb7ff; }
+.orbit-wipe .wipe-caption { display: none; }
+.orbit-wipe.cover .wipe-field { animation: orbit-black-in .18s ease-out both; }
+.orbit-wipe.cover .wipe-field::after { animation: orbit-stretch .42s cubic-bezier(.55,.08,.75,.42) both; }
+.orbit-wipe.clear .wipe-field { animation: orbit-black-out .26s ease-out both; }
+.orbit-wipe.clear .wipe-field::after { opacity: 0; }
+@keyframes orbit-black-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes orbit-black-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes orbit-stretch {
+  0% { transform: scale(.48); opacity: .25; }
+  42% { transform: scale(.86, .93); opacity: 1; }
+  76% { transform: scale(2.6, .50); opacity: .9; }
+  100% { transform: scale(4.5, .07); opacity: 0; }
 }
 
 /* Skills console: paired training pods above the color-coded discs. */

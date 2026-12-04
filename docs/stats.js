@@ -54,6 +54,7 @@ function render(route, { focus = true, animate = true } = {}) {
   const previousPage = currentPage(renderedRoute);
   const pageChanged = page !== previousPage;
   const activeScreen = screens.find((screen) => screen.dataset.screen === page);
+  document.body.classList.toggle('mei-active', page === 'mei');
 
   for (const screen of screens) {
     screen.hidden = screen !== activeScreen;
@@ -87,7 +88,7 @@ function clearWipe() {
   clearTimeout(wipeTimer);
   clearTimeout(revealTimer);
   wipe.hidden = true;
-  wipe.classList.remove('cover', 'clear');
+  wipe.classList.remove('cover', 'clear', 'orbit-wipe');
 }
 
 function uncover() {
@@ -107,6 +108,7 @@ function showRoute(route) {
   }
 
   wipeTitle.textContent = labels[page];
+  wipe.classList.toggle('orbit-wipe', page === 'mei');
   wipe.hidden = false;
   // Commit the invisible state so a rapidly repeated navigation restarts the wipe.
   void wipe.offsetWidth;
@@ -114,7 +116,7 @@ function showRoute(route) {
   wipeTimer = setTimeout(() => {
     render(route);
     uncover();
-  }, 260);
+  }, page === 'mei' ? 420 : 260);
 }
 
 function navigate(route) {
@@ -211,6 +213,7 @@ function replayBoot(title) {
   if (reduceMotion()) return;
   clearWipe();
   wipeTitle.textContent = title;
+  wipe.classList.toggle('orbit-wipe', currentPage(requestedRoute) === 'mei');
   wipe.hidden = false;
   void wipe.offsetWidth;
   wipe.classList.add('cover');
